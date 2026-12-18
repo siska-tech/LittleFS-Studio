@@ -1,0 +1,19 @@
+[package]
+name = "studio-engine"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.99"
+license = "BSD-3-Clause"
+publish = false
+
+[lib]
+path = "engine/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+littlecore-littlefs-core = { path = "target/deps/littlecore-littlefs-0-2-0-rc2/crates/littlefs-core", version = "=0.2.0-rc.2", features = ["bounded-rw", "format", "legacy-migration"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"

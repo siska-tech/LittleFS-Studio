@@ -1,0 +1,151 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  --bg: light-dark(#f4f6f4, #101816);
+  --panel: light-dark(#fff, #182420);
+  --text: light-dark(#162520, #ebf4ef);
+  --muted: light-dark(#496058, #a6bdb4);
+  --line: light-dark(#ccdbd4, #3c554b);
+  --accent: light-dark(#116c56, #7be4bd);
+  --wash: light-dark(#e9f5ef, #243d35);
+}
+* { box-sizing: border-box; }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 1rem clamp(1rem, 4vw, 4rem);
+}
+h1 { font-size: 1.35rem; margin: 0; letter-spacing: -.025em; }
+h2 { font-size: 1rem; margin: 0 0 1rem; }
+nav, .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
+main { margin: 2rem auto; width: min(92%, 85rem); }
+button, input, select, .file-button {
+  font: inherit;
+  color: inherit;
+  padding: .42rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .38rem;
+  background: var(--panel);
+}
+button:not(:disabled), .file-button:not(:has(:disabled)) { cursor: pointer; }
+button:not(:disabled):hover, button[aria-pressed=true], .file-button:not(:has(:disabled)):hover {
+  border-color: var(--accent);
+  background: var(--wash);
+}
+button:disabled, .file-button:has(:disabled) { opacity: .55; }
+.file-button:focus-within { outline: 2px solid var(--accent); }
+.file-button input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; }
+.source { color: var(--muted); overflow-wrap: anywhere; }
+.explorer { display: grid; grid-template-columns: minmax(9rem, 21%) 1fr; min-height: 23rem; }
+.explorer, #usb {
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  overflow: clip;
+  background: var(--panel);
+}
+aside { border-inline-end: 1px solid var(--line); padding: 1rem; overflow: auto; }
+aside ul { list-style: none; padding-inline-start: .8rem; }
+aside button, #crumb button, td button { text-align: start; border: 0; color: var(--accent); }
+.files { min-width: 0; overflow-x: auto; }
+.file-tools, #crumb, .explorer-crumb { padding: .65rem 1rem; border-bottom: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: .55rem .7rem; border-bottom: 1px solid var(--line); text-align: start; overflow-wrap: anywhere; }
+th { color: var(--muted); font-weight: 500; }
+#usb { padding: 1.3rem; }
+#usb .toolbar { margin-bottom: .7rem; }
+#status { min-height: 1.3rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+#diff { white-space: pre-wrap; overflow-wrap: anywhere; }
+footer { text-align: center; color: var(--muted); padding: 1rem; font-size: .85rem; }
+footer a, footer button { margin-inline-start: .75rem; color: var(--accent); }
+.preferences label { white-space: nowrap; }
+.preferences select { margin-inline-start: .25rem; }
+.entry-icon {
+  display: inline-block;
+  width: .82em;
+  height: 1em;
+  margin-inline-end: .45em;
+  border: 1px solid currentColor;
+  border-radius: .14em;
+  vertical-align: -.12em;
+}
+.entry-folder { width: 1em; height: .7em; position: relative; }
+.entry-folder::before {
+  content: '';
+  position: absolute;
+  top: -.26em;
+  left: -1px;
+  width: .45em;
+  height: .26em;
+  border: 1px solid currentColor;
+  border-bottom: 0;
+  border-radius: .12em .12em 0 0;
+}
+.entry-file::before { content: ''; display: block; width: .4em; height: .5em; border-bottom: 1px solid currentColor; margin: auto; }
+.drop-hint { display: none; margin-block: .5rem; color: var(--accent); }
+#image[data-drop] .drop-hint { display: block; }
+#image[data-drop] .explorer { outline: 2px dashed var(--accent); outline-offset: 3px; background: var(--wash); }
+@media (max-width: 720px) {
+  .explorer { grid-template-columns: 1fr; }
+  aside { border-inline-end: 0; border-bottom: 1px solid var(--line); max-height: 10rem; }
+  main { margin-block: 1rem; }
+}
+
+dialog {
+  width: min(92%, 34rem);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--panel);
+  color: var(--text);
+  padding: 1.25rem;
+}
+dialog::backdrop { background: rgb(10 23 19 / .55); }
+dialog label { display: block; margin-block: .65rem; }
+dialog output { display: block; color: var(--muted); }
+dialog form { margin-top: 1rem; }
+
+.live-connection {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+}
+.live-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.live-link { color: var(--muted); font-size: .9rem; }
+.live-link[data-mock=true] { color: light-dark(#80520b, #ffce80); font-weight: 650; }
+.live-connection summary { cursor: pointer; color: var(--accent); margin-bottom: .75rem; }
+.live-connection li { margin-bottom: .35rem; }
+#live-confirm-port { margin-top: .75rem; }
+.live-metadata, .live-space { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.live-metadata { margin-bottom: 0; }
+.live-metadata dt, .live-space dt { color: var(--muted); font-size: .82rem; }
+.live-metadata dd, .live-space dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
+#live-volumes button[aria-current=true] { background: var(--wash); }
+.live-entry-info { margin: .8rem 1rem; overflow-wrap: anywhere; }
+.live-transfer { margin-block: 1rem; }
+.live-transfer progress { width: min(18rem, 100%); accent-color: var(--accent); }
+#live-status { white-space: pre-wrap; overflow-wrap: anywhere; }
+.file-context {
+  position: fixed;
+  z-index: 2;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  padding: .5rem;
+  width: min(28rem, 96vw);
+}
+#file-dialog { width: min(92%, 56rem); }
+#file-facts, #file-title, #file-module-result { overflow-wrap: anywhere; }
+#file-text { width: 100%; resize: vertical; font: .95rem ui-monospace, monospace; }
+#file-hex { overflow-x: auto; }
+#file-module-result { white-space: pre-wrap; }
+#file-dialog details, #file-module { margin-block: .85rem; }
